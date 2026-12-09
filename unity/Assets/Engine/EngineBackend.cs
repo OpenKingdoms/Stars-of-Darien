@@ -50,7 +50,7 @@ namespace OpenKingdomsUnity.Engine
             OkEngine.okx_set_user_dir(EngineSettings.UserDir.Replace('\\', '/'));
             if (OkEngine.okx_init(EngineSettings.GameDir, EngineSettings.DataDir) != 0)
                 throw new InvalidOperationException("okx_init: " + OkEngine.LastError);
-            OkEngine.PlayRemasteredRules();
+            OkEngine.PlayEnhancedRules();
             OkEngine.okx_set_override_dir(EngineSettings.OverrideDir.Replace('\\', '/'));
             ReadMaps();
             string[,] kingdoms =
@@ -450,9 +450,13 @@ namespace OpenKingdomsUnity.Engine
 
         // The engine does not report a flyer's altitude, speed or flying
         // state yet, so they are worked out here from where it stands, tick
-        // to tick. A flyer losing height has begun to land. Its type's
-        // cruise height and top speed are the most any of them has shown.
-        struct Flight { public uint Tick; public float X, Z, Alt, Speed; public bool Down; }
+        // to tick. A flyer losing height has begun to land, unless it then
+        // holds its height, as one settling back to cruise after a hill does.
+        // Its type's cruise height and top speed are the most any of them has shown.
+        struct Flight { public uint Tick, Level; public float X, Z, Alt, Speed; public bool Down; }
+        // Ticks a flyer holds its height before it counts as flying level. A
+        // landing loses at least a pixel every two ticks.
+        const uint LevelTicks = 8;
         readonly Dictionary<uint, Flight> flights = new Dictionary<uint, Flight>();
         readonly List<uint> gone = new List<uint>();
         uint nextFlightSweep;
@@ -471,8 +475,9 @@ namespace OpenKingdomsUnity.Engine
                     uint ticks = Math.Max(1u, tick - f.Tick);
                     float now = new Vector2(u.x - f.X, u.z - f.Z).magnitude * S * tps / ticks;
                     f.Speed += (now - f.Speed) * (1f - Mathf.Exp(-ticks / 8f));
-                    if (alt < f.Alt - 0.01f) f.Down = true;
-                    else if (alt > f.Alt + 0.01f) f.Down = false;
+                    if (alt < f.Alt - 0.01f) { f.Down = true; f.Level = 0; }
+                    else if (alt > f.Alt + 0.01f) { f.Down = false; f.Level = 0; }
+                    else if ((f.Level += ticks) >= LevelTicks) f.Down = false;
                     f.Tick = tick; f.X = u.x; f.Z = u.z; f.Alt = alt;
                 }
             }

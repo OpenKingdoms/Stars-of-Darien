@@ -1,4 +1,4 @@
-okengine-api23.dll  okengine API 23, Windows x64 built on GitHub with MSVC 19.51.36260.0 against SDL 2.32.10 from vcpkg, unity-embed 15b671a, published at openkingdoms-unity 3d4343e
+okengine-api24.dll  okengine API 24, Windows x64 built on GitHub with MSVC 19.52.37029.0 against SDL 2.32.10 from vcpkg, unity-embed 8437e9c, published at openkingdoms-unity dbc73b2
 SDL2.dll            SDL 2, the build okengine links against (zlib license)
-okengine-api23.dylib  okengine API 23 for macOS arm64 with SDL 2.32.10 linked in, unity-embed 15b671a, published at openkingdoms-unity 08029cd
-okengine-api23.so  okengine API 23 for Linux x86_64 with SDL 2.32.10 linked in, glibc 2.34 or later, unity-embed 15b671a, published at openkingdoms-unity 3d4343e
+okengine-api24.dylib  okengine API 24 for macOS arm64 with SDL 2.32.10 linked in, unity-embed 8437e9c, published at openkingdoms-unity dbc73b2
+okengine-api24.so  okengine API 24 for Linux x86_64 with SDL 2.32.10 linked in, glibc 2.34 or later, unity-embed 8437e9c, published at openkingdoms-unity dbc73b2

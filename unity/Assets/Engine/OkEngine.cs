@@ -320,7 +320,7 @@ namespace OpenKingdomsUnity.Engine
     public static class OkEngine
     {
         const string Lib = "okengine";
-        public const int ApiVersion = 23;
+        public const int ApiVersion = 24;
         // In okx_command's arg: behind the orders the unit holds, as Shift.
         public const int Queue = 0x8000;
         // In okx_command's arg: in place of the order in hand, keeping the queue, as Ctrl.
@@ -429,18 +429,19 @@ namespace OpenKingdomsUnity.Engine
         [DllImport(Lib)] public static extern int okx_net_rooms([Out] OkxNetRoom[] rooms, int cap);
         [DllImport(Lib, CharSet = CharSet.Ansi)] public static extern int okx_net_create_room(string name, string map, int options);
         [DllImport(Lib, CharSet = CharSet.Ansi)] public static extern int okx_net_join_room(uint id, string code);
-        // The remastered battlefield rules: every skirmish this host starts
-        // and every room it hosts play them, and it joins only rooms that do.
-        // Stars of Darien always plays them, so there is no setting for it.
-        // An engine built before them lacks both calls, and plays without.
-        public static readonly bool RemasteredRules = true;
-        [DllImport(Lib)] public static extern void okx_set_remastered(int on);
+        // Stars of Darien plays every enhancement the engine has, locked:
+        // its skirmishes and the rooms it hosts play them, and it joins only
+        // rooms that do. There is no setting for it.
+        public const string Rules = "Enhanced";
+        [DllImport(Lib, CharSet = CharSet.Ansi)] public static extern int okx_set_enhancements(string spec, int lockRules);
+        // The running battle's enhancements, bit n for id n.
+        [DllImport(Lib)] public static extern uint okx_enhancements();
         [DllImport(Lib)] public static extern int okx_remastered();
 
-        public static void PlayRemasteredRules()
+        public static void PlayEnhancedRules()
         {
-            try { okx_set_remastered(RemasteredRules ? 1 : 0); }
-            catch (EntryPointNotFoundException) { }
+            if (okx_set_enhancements(Rules, 1) != 0)
+                throw new InvalidOperationException("okx_set_enhancements: " + LastError);
         }
         [DllImport(Lib)] public static extern int okx_net_leave_room();
         [DllImport(Lib)] public static extern int okx_net_room(out OkxNetRoomInfo info);
