@@ -8,7 +8,7 @@
   },
   "units": {
     "aradrag": {
-      "class": "heavy", "period": 1.57, "downstroke": 0.45,
+      "class": "heavy", "period": 1.183, "downstroke": 0.45,
       "pieces": [
         { "piece": "wingl1", "down": [-25.6, 25.8, 37.8], "up": [18.8, -19.3, -43.4], "mid": [-17.2, 12.9, -49.5], "midDown": [-3.5, -31.0, 5.0], "glide": [-11.6, -9.7, -11.5], "wobble": 3 },
         { "piece": "hip", "down": [27.0, 0.0, -2.7], "up": [4.9, 0.0, 3.8], "mid": [3.3, 0.0, -4.8], "glide": [10.1, 0.0, 5.4], "downMove": [0.0, 15.87, 0.0], "upMove": [0.0, 2.12, 0.0], "midMove": [0.0, 8.05, 0.0], "glideMove": [0.0, 2.5, 0.0], "lag": 0.21 },
@@ -51,7 +51,7 @@
       ]
     },
     "arafast": {
-      "class": "light", "period": 1.179, "downstroke": 0.64,
+      "class": "light", "period": 0.950, "downstroke": 0.64,
       "pieces": [
         { "piece": "wingl1", "mirror": "wingr1", "down": [0.4, 5.0, 25.3], "up": [7.4, -22.5, -60.7], "glide": [16.5, -0.8, -20.1], "wobble": 3 },
         { "piece": "body", "down": [-1.9, 0.0, 0.0], "up": [-6.6, 0.0, 0.0], "glide": [-2.0, 0.0, -0.8], "downMove": [0.0, -5.88, 0.0], "upMove": [0.0, -8.8, 0.0], "glideMove": [0.0, -9.0, 0.0] },
@@ -71,7 +71,7 @@
       ]
     },
     "arafly": {
-      "class": "heavy", "period": 1.624, "downstroke": 0.69,
+      "class": "heavy", "period": 1.450, "downstroke": 0.69,
       "pieces": [
         { "piece": "wingl1", "mirror": "wingr1", "down": [0.0, -4.0, 25.0], "up": [7.4, -22.5, -60.7], "midDown": [2.0, -3.6, 0.1], "glide": [16.5, -0.8, -20.1], "wobble": 3 },
         { "piece": "body", "down": [1.0, 0.0, 0.0], "up": [-2.5, 0.0, 0.0], "glide": [-2.0, 0.0, -0.4], "lag": 0.99 },
@@ -102,7 +102,7 @@
       ]
     },
     "crebarn": {
-      "class": "medium", "period": 1.2, "downstroke": 0.37,
+      "class": "medium", "period": 1.083, "downstroke": 0.37,
       "pieces": [
         { "piece": "JointL", "mirror": "JointR", "down": [0.0, 15.0, 0.0], "up": [0.0, -5.0, 0.0], "glide": [0.0, 1.0, 0.0], "wobble": 3 },
         { "piece": "frame", "down": [-1.5, 0.0, 0.0], "up": [2.5, 0.0, 0.0], "glide": [1.2, 0.0, 0.0], "downMove": [0.0, -6.5, 0.0], "upMove": [0.0, -9.0, 0.0], "glideMove": [0.0, -8.75, 0.0] },
@@ -125,7 +125,7 @@
       ]
     },
     "credrag": {
-      "class": "heavy", "period": 1.15, "downstroke": 0.6,
+      "class": "heavy", "period": 1.017, "downstroke": 0.6,
       "pieces": [
         { "piece": "ShoulderL", "mirror": "ShoulderR", "down": [10.0, -4.5, 30.0], "up": [-3.7, 5.0, -12.5], "glide": [-1.2, 0.7, -2.5], "wobble": 3 },
         { "piece": "body", "down": [-7.0, 0.0, 0.0], "up": [4.5, 0.0, 0.0], "glide": [2.0, 0.0, 0.0], "downMove": [0.0, -15.0, 0.0], "upMove": [0.0, -17.25, 0.0], "glideMove": [0.0, -15.75, 0.0], "lag": 0.99 },
@@ -161,7 +161,7 @@
       ]
     },
     "tarang": {
-      "class": "medium", "glides": false, "period": 1.329, "downstroke": 0.51,
+      "class": "medium", "glides": false, "period": 1.083, "downstroke": 0.51,
       "pieces": [
         { "piece": "wingL1", "down": [51.6, -16.1, 83.4], "up": [27.9, 25.2, -37.4], "mid": [46.4, -15.6, 63.9], "midDown": [27.9, -2.4, 30.3], "wobble": 3 },
         { "piece": "torso", "down": [15.6, 0.0, 0.0], "up": [-6.2, 0.0, 0.0], "lag": 0.91 },
@@ -192,7 +192,7 @@
       ]
     },
     "tarbeak": {
-      "class": "medium", "period": 1.036, "downstroke": 0.38,
+      "class": "medium", "period": 0.717, "downstroke": 0.38,
       "pieces": [
         { "piece": "leftshoulder", "mirror": "rightshoulder", "down": [0.0, 0.0, 19.9], "up": [0.0, 2.8, -68.0], "glide": [0.0, 1.1, -16.3], "wobble": 3 },
         { "piece": "body", "down": [1.3, 0.0, 0.0], "up": [-14.1, 0.0, 0.0], "glide": [0.0, 0.0, 0.0], "lag": 0.09 },
@@ -219,7 +219,7 @@
       ]
     },
     "tardrag": {
-      "class": "heavy", "period": 1.797, "downstroke": 0.36,
+      "class": "heavy", "period": 1.083, "downstroke": 0.36,
       "pieces": [
         { "piece": "blkwingl1", "down": [-8.5, 25.2, 58.5], "up": [-12.1, -18.4, -51.3], "mid": [1.6, 14.0, -18.3], "glide": [-31.3, -1.3, -9.0], "wobble": 3 },
         { "piece": "blkbody", "down": [31.0, 0.0, 0.0], "up": [-1.0, 0.0, 0.0], "glide": [18.9, 0.0, 1.8], "lag": 0.03 },
@@ -245,7 +245,7 @@
       ]
     },
     "targarg": {
-      "class": "heavy", "period": 1.211, "downstroke": 0.49,
+      "class": "heavy", "period": 1.017, "downstroke": 0.49,
       "pieces": [
         { "piece": "Wingl1", "down": [-25.6, 25.8, 37.8], "up": [18.8, -19.3, -43.4], "mid": [-16.9, 36.5, -37.8], "midDown": [0.5, -32.3, -6.0], "glide": [-11.6, -9.7, -11.5], "wobble": 3 },
         { "piece": "hip", "down": [21.7, 0.0, -2.7], "up": [2.4, 0.0, 3.0], "glide": [10.1, 0.0, 5.4], "lag": 0.23 },
@@ -269,7 +269,7 @@
       ]
     },
     "tarknigh": {
-      "class": "heavy", "period": 1.641, "downstroke": 0.65,
+      "class": "heavy", "period": 1.317, "downstroke": 0.65,
       "pieces": [
         { "piece": "lwingbase", "mirror": "rwingbase", "down": [0.7, 30.2, 36.9], "up": [17.6, -4.9, -53.4], "mid": [4.9, 34.3, 8.1], "midDown": [17.6, -13.5, -36.0], "glide": [5.1, 28.4, -26.7], "wobble": 3 },
         { "piece": "body", "down": [6.3, 0.0, 0.0], "up": [-9.3, 0.0, 0.0], "glide": [-2.5, 0.0, 0.0], "lag": 0.99 },
@@ -292,7 +292,7 @@
       ]
     },
     "verdrag": {
-      "class": "heavy", "period": 1.427, "downstroke": 0.58,
+      "class": "heavy", "period": 0.817, "downstroke": 0.58,
       "pieces": [
         { "piece": "wingl1", "mirror": "wingr1", "down": [4.8, 4.7, 24.2], "up": [16.6, -26.0, -47.0], "mid": [12.5, 11.3, -29.6], "midDown": [11.9, -58.5, -10.7], "glide": [16.6, 1.2, -27.8], "wobble": 3 },
         { "piece": "body", "down": [13.6, 0.0, -0.7], "up": [-23.0, 0.0, 7.1], "midDown": [-22.2, 0.0, 2.2], "glide": [-14.5, 0.0, 7.1] },
@@ -324,7 +324,7 @@
       ]
     },
     "verpar": {
-      "class": "medium", "period": 1.034, "downstroke": 0.59,
+      "class": "medium", "period": 0.850, "downstroke": 0.59,
       "pieces": [
         { "piece": "wingl1", "mirror": "wingr1", "down": [1.1, 5.0, 25.3], "up": [7.4, -22.5, -60.7], "midDown": [10.3, -22.2, -30.5], "glide": [16.5, -0.8, -20.1], "downMove": [0.78, 1.18, -0.13], "upMove": [0.78, 1.18, -0.13], "midDownMove": [0.78, 1.18, -0.13], "glideMove": [0.78, 1.18, -0.13], "wobble": 3 },
         { "piece": "body", "down": [-1.9, 0.0, 0.0], "up": [-6.6, 0.0, 0.0], "glide": [-2.0, 0.0, -0.4], "downMove": [0.04, -6.43, -0.15], "upMove": [0.04, -6.43, -0.15], "glideMove": [0.04, -6.43, -0.15] },
@@ -344,7 +344,7 @@
       ]
     },
     "zonbat": {
-      "class": "medium", "climb": 0.12, "sink": 0.6, "lower": -0.15, "upper": 0.15, "ease": 0.2, "period": 0.738, "downstroke": 0.57,
+      "class": "medium", "climb": 0.12, "sink": 0.6, "lower": -0.15, "upper": 0.15, "ease": 0.2, "period": 0.550, "downstroke": 0.57,
       "pieces": [
         { "piece": "lwingbase", "mirror": "rwingbase", "down": [-2.9, 33.1, 36.3], "up": [12.0, -29.0, -44.1], "midDown": [34.0, -4.1, -2.3], "glide": [16.5, -0.8, -20.1], "wobble": 3 },
         { "piece": "body", "down": [-2.3, 0.0, 0.0], "up": [12.2, 0.0, 0.0], "glide": [-2.0, -0.8, -0.8], "downMove": [0.0, 2.5, 0.0], "upMove": [0.0, 0.43, 0.0], "glideMove": [0.0, 3.5, 1.62], "lag": 0.91 },
@@ -357,7 +357,7 @@
       ]
     },
     "zondrag": {
-      "class": "heavy", "period": 1.494, "downstroke": 0.49,
+      "class": "heavy", "period": 1.283, "downstroke": 0.49,
       "pieces": [
         { "piece": "wing2a", "down": [18.2, 6.4, 36.9], "up": [-13.1, -11.7, -41.7], "mid": [12.2, 34.9, -9.3], "midDown": [-7.1, -28.2, 6.3], "glide": [-7.1, -21.7, 2.8], "wobble": 3 },
         { "piece": "torso", "down": [21.4, 0.0, 0.0], "up": [-12.2, 0.0, 0.0], "glide": [-20.8, 0.0, -1.2], "lag": 0.18 },
@@ -389,7 +389,7 @@
       ]
     },
     "zondrake": {
-      "class": "light", "period": 1.39, "downstroke": 0.48,
+      "class": "light", "period": 1.117, "downstroke": 0.48,
       "pieces": [
         { "piece": "L_wing1", "down": [20.1, 49.5, 20.4], "up": [11.7, -18.8, -59.7], "midDown": [30.3, 13.8, -27.3], "glide": [25.1, 13.8, -27.8], "wobble": 3 },
         { "piece": "torso", "down": [-15.0, 0.0, 0.0], "up": [5.8, 0.0, 0.0], "glide": [-5.6, 0.0, 0.0], "downMove": [0.0, 5.88, 4.62], "upMove": [0.0, 0.83, 0.62], "glideMove": [0.0, 4.3, 3.33], "lag": 0.92 },
@@ -409,7 +409,7 @@
       ]
     },
     "zongod": {
-      "class": "heavy", "period": 1.344, "downstroke": 0.49,
+      "class": "heavy", "period": 1.150, "downstroke": 0.49,
       "pieces": [
         { "piece": "wingl1", "mirror": "wingr1", "down": [6.7, -38.2, 33.7], "up": [4.9, 76.0, -32.8], "mid": [11.0, 14.6, 22.6], "midDown": [-10.6, 40.5, -16.4], "glide": [22.0, 14.6, 11.8], "wobble": 3 },
         { "piece": "hip", "down": [29.0, 0.0, 0.0], "up": [58.5, 0.0, 0.0], "glide": [49.7, 0.0, 0.0], "downMove": [0.0, -47.5, 0.0], "upMove": [0.0, -47.5, 0.0], "glideMove": [0.0, -47.5, 0.0] },
@@ -435,7 +435,7 @@
       ]
     },
     "zongryp": {
-      "class": "heavy", "period": 1.457, "downstroke": 0.6,
+      "class": "heavy", "period": 1.350, "downstroke": 0.6,
       "pieces": [
         { "piece": "grywingl1", "mirror": "grywingr1", "down": [10.8, 18.0, 31.5], "up": [9.9, 10.3, -75.1], "midDown": [4.0, -15.3, -30.4], "glide": [15.7, 20.1, -32.0], "wobble": 3 },
         { "piece": "zongryph2", "down": [6.7, 0.0, 0.0], "up": [-7.2, 0.0, 0.0], "glide": [-13.0, 0.0, -0.9] },
@@ -482,7 +482,7 @@
       ]
     },
     "zonharp": {
-      "class": "medium", "period": 1.032, "downstroke": 0.21,
+      "class": "medium", "period": 0.883, "downstroke": 0.21,
       "pieces": [
         { "piece": "harwingl1", "down": [-0.4, -41.2, 16.0], "up": [30.6, 39.8, -47.5], "mid": [14.7, 26.6, 23.7], "glide": [40.9, -1.4, -3.2], "downMove": [-0.2, -0.91, 0.11], "upMove": [-0.2, -0.91, 0.11], "midMove": [-0.2, -0.91, 0.11], "glideMove": [-0.2, -0.91, 0.11], "wobble": 3 },
         { "piece": "hip", "down": [42.5, 0.0, 0.0], "up": [95.1, 0.0, 0.0], "mid": [74.7, 0.0, 0.0], "glide": [62.4, 0.0, 0.0], "downMove": [0.0, -9.55, 0.09], "upMove": [0.0, -6.93, 0.09], "midMove": [0.0, 2.92, 0.09], "glideMove": [0.0, -5.36, 0.09], "lag": 0.83 },
@@ -509,7 +509,7 @@
       ]
     },
     "zonhunt": {
-      "class": "medium", "period": 1.604, "downstroke": 0.49,
+      "class": "medium", "period": 1.317, "downstroke": 0.49,
       "pieces": [
         { "piece": "winganchor_L", "mirror": "winganchor_R", "down": [-9.0, -47.0, 0.0], "up": [21.6, -39.7, 0.0], "glide": [10.8, -41.6, 0.0], "downMove": [0.17, -0.91, -0.13], "upMove": [0.17, -0.91, -0.13], "glideMove": [0.17, 0.0, -0.13], "wobble": 3 },
         { "piece": "torso", "down": [20.3, 0.0, 0.0], "up": [-14.1, 0.0, 0.0], "glide": [0.2, -0.3, 0.0], "downMove": [0.0, -0.23, -0.05], "upMove": [0.0, -0.23, -0.05], "glideMove": [0.0, -0.23, -0.05] },
@@ -543,7 +543,7 @@
       ]
     },
     "zonroc": {
-      "class": "heavy", "period": 1.862, "downstroke": 0.29,
+      "class": "heavy", "period": 1.417, "downstroke": 0.29,
       "pieces": [
         { "piece": "wingl1", "down": [-15.7, -3.6, 45.4], "up": [0.4, -2.2, -73.8], "mid": [1.1, 13.0, -48.6], "glide": [1.8, 1.8, -13.0], "wobble": 3 },
         { "piece": "body", "down": [27.9, 0.0, 0.0], "up": [6.7, 0.0, 0.0], "mid": [-5.4, 0.0, 0.0], "glide": [1.3, 0.0, 0.0], "downMove": [0.0, 20.5, 0.0], "upMove": [0.0, -3.25, 0.0], "midMove": [0.0, 12.12, 0.0], "glideMove": [0.0, 9.62, 0.0] },

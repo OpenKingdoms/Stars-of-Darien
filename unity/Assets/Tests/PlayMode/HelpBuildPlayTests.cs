@@ -297,17 +297,22 @@ namespace OpenKingdomsUnity.Tests
             Assert.AreEqual(OrderKind.Build, backend.ReadOrder(b).Kind, "the click sent the second builder");
             Assert.AreEqual(pair, backend.ReadOrder(b).Building);
             for (int t = 0; t < 120 && !(AtWork(a) && AtWork(b)); t++) backend.Advance(1);
+            // At work, each turns onto the frame at its own rate, as in the original.
+            var f = Read(pair);
+            float Off(int h)
+            {
+                var u = Read(h);
+                var to = f.Position - u.Position;
+                return Mathf.Abs(Mathf.DeltaAngle(u.Heading, Mathf.Atan2(to.x, to.z) * Mathf.Rad2Deg));
+            }
+            for (int t = 0; t < 60 && (Off(a) >= 20f || Off(b) >= 20f); t++) backend.Advance(1);
 
             // Both at work on it, facing it, each order line ending on it.
-            var f = Read(pair);
             var legs = new OrderLeg[8];
             foreach (int h in new[] { a, b })
             {
                 Assert.IsTrue(AtWork(h), "builder " + h + " is at work");
-                var u = Read(h);
-                var to = f.Position - u.Position;
-                float bearing = Mathf.Atan2(to.x, to.z) * Mathf.Rad2Deg;
-                Assert.Less(Mathf.Abs(Mathf.DeltaAngle(u.Heading, bearing)), 20f, "builder " + h + " faces the frame");
+                Assert.Less(Off(h), 20f, "builder " + h + " faces the frame");
                 Assert.Greater(engine.ReadOrderQueue(h, legs), 0);
                 Assert.Less(new Vector2(legs[0].Target.x - f.Position.x, legs[0].Target.z - f.Position.z).magnitude, 1f, "builder " + h + "'s order line ends on the frame");
             }

@@ -37,15 +37,12 @@ namespace OpenKingdomsUnity.Tests
             return s;
         }
 
-        // Stars of Darien plays the remastered battlefield rules everywhere.
+        // Stars of Darien plays every enhancement, the remastered battlefield among them.
         [Test, Order(0)]
-        public void TheEnginePlaysTheRemasteredRules()
+        public void TheEnginePlaysTheEnhancedRules()
         {
-            Assert.IsTrue(OkEngine.RemasteredRules);
-            int on;
-            try { on = OkEngine.okx_remastered(); }
-            catch (EntryPointNotFoundException) { Assert.Ignore("this engine predates the remastered rules"); return; }
-            Assert.AreEqual(1, on);
+            Assert.AreEqual("Enhanced", OkEngine.Rules);
+            Assert.AreEqual(1, OkEngine.okx_remastered());
         }
 
         [Test, Order(1)]
@@ -160,6 +157,8 @@ namespace OpenKingdomsUnity.Tests
             for (; pumps < 5000 && !p.Done && !p.Failed; pumps++) p = backend.PumpLoading();
             Assert.Greater(pumps, 2, "the load comes in slices");
             Assert.IsTrue(p.Done, p.Error);
+            // True 3D sight, the remastered battlefield and the whole map.
+            Assert.AreEqual(7u, OkEngine.okx_enhancements() & 7u, "the battle plays every enhancement");
             // Two sides on teams 0 and 1 are enemies, so nobody has won yet.
             Assert.AreEqual(GameStatus.Running, backend.Status);
             backend.Advance(30);

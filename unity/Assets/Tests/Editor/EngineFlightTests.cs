@@ -338,13 +338,18 @@ namespace OpenKingdomsUnity.Tests
             int tps = backend.TicksPerSecond;
             Assert.IsTrue(backend.Command(GameCommand.To(CommandKind.Move, m.Handle, m.Position + new Vector3(30f, 0f, 0f))));
             var u = m;
-            float cruise = 0f;
+            float cruise = 0f, last = -1f;
+            int held = 0;
             bool landed = false;
             for (int t = 0; t < 30 * tps && !landed; t++)
             {
                 backend.Advance(1);
                 u = Read(m.Handle);
-                cruise = Mathf.Max(cruise, u.Altitude);
+                // Its cruise is the height it holds level. Over uneven land it
+                // follows the ground at its climb rate, so it can show more.
+                held = u.Altitude == last ? held + 1 : 0;
+                last = u.Altitude;
+                if (held >= 8) cruise = Mathf.Max(cruise, u.Altitude);
                 landed = cruise > 1f && (u.Flags & UnitFlags.Airborne) == 0 && u.Altitude == 0f;
             }
             Assert.IsTrue(landed, "the hop over land ends on the ground");

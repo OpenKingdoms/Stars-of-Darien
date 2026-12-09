@@ -108,12 +108,17 @@ namespace OpenKingdomsUnity.Tests
             var way = new Vector3(at.x - u.Position.x, 0f, at.z - u.Position.z).normalized;
             Assert.IsTrue(engine.Command(GameCommand.To(CommandKind.Move, h, at + way * 20f)));
             bool stopped = false;
-            float cruise = 0f;
+            float cruise = 0f, last = -1f;
+            int held = 0;
             for (int t = 0; t < 240 * tps && !stopped; t++)
             {
                 engine.Advance(1);
                 u = Read(h);
-                cruise = Mathf.Max(cruise, u.Altitude);
+                // Its cruise is the height it holds level. Over uneven land it
+                // follows the ground at its climb rate, so it can show more.
+                held = u.Altitude == last ? held + 1 : 0;
+                last = u.Altitude;
+                if (held >= 8) cruise = Mathf.Max(cruise, u.Altitude);
                 bool air = (u.Flags & UnitFlags.Airborne) != 0;
                 if (air && new Vector2(u.Position.x - at.x, u.Position.z - at.z).magnitude < 3f)
                     stopped = engine.Command(GameCommand.To(CommandKind.Stop, h, u.Position));
