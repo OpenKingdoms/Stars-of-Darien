@@ -55,7 +55,7 @@ glTF Binary (`.glb`) is the best format, because the pictures travel inside the 
 
 ## Scale, anchor and facing
 
-One Blender unit (one metre) is one cell of the map, and a cell is 16 pixels of the original game. A monarch is 4 cells tall. Use the monarch beside your model to judge size, and the checks below compare it with the original.
+One Blender unit (one metre) is one cell of the map, and a cell is 16 pixels of the original game. A monarch is 4 cells tall. Use the monarch beside your model to judge size, and the checks below compare it with the original. OpenKingdoms reads one unit as one pixel, 16 times smaller, so a model that should also go there carries a custom property named `tak_scale` with the value 16, which the studio leaves alone.
 
 The model's origin is its anchor. Put the origin in the middle of the model's base, on the ground, at 0, 0, 0. The studio can do this for you, but getting it right in Blender saves a step every time.
 
@@ -71,7 +71,7 @@ Feature lists the trees, rocks, ruins and other things that stand on the maps. W
 
 Unit lists every unit. Your model replaces the whole unit. The unit's original model stands beside yours, and any part of your model named like one of the original's pieces (for example `torso`, `head` or `larm`) moves with the original's animation. The checks list the piece names.
 
-Unit card lists the units that stand on a painted card, which are the lodestones, the divine lodestones, the Zhon sacred fire and glyph, and Thesh's stand. Your model takes the card's place and the unit keeps everything else. The studio picks the card piece for you, which for a lodestone is the piece named after it, such as `aralode`. The original then shows around your model with the card taken out, and the ghost shows just the card.
+Unit card lists the units that stand on a painted card, which are the lodestones, the divine lodestones, the Zhon sacred fire and glyph, and Thesh's stand. Your model takes the card's place and the unit keeps everything else. The studio picks the card piece for you, which for a lodestone is the piece named after it, such as `aralode`. The original then shows around your model with the card taken out, and the ghost shows just the card. The card leans back to face the classic camera, so the height the checks read from it is the card's, under 2 cells for the Aramon lodestone, not the stone's, which stands about 4. For a card, match the width and judge the height against the ghost in the classic view rather than with Match the original's height.
 
 If your file is named like a feature or unit, for example `AraTree01.glb` or `ARALODE.glb`, and nothing is picked yet, the studio picks it for you as soon as the model loads.
 
