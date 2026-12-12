@@ -27,7 +27,7 @@ When there is more than one candidate, a model in `Features` beats one in `Gener
 
 ### Units, scale and facing
 
-Models are in map cells. One Blender or glTF unit is one cell, which is 16 pixels of the original game. The model is Y up, and its origin is the feature's anchor on the ground, which for a sprite is the sprite's hotspot. Blender's -Y, the south side that faces the classic camera, is exported to glTF as +Z, and the game turns it to face south on the map.
+Models are in map cells. One Blender or glTF unit is one cell, which is 16 pixels of the original game. OpenKingdoms reads one unit as one pixel, so a model made here is drawn the right size there with a `tak_scale` custom property of 16, which Stars of Darien ignores. The model is Y up, and its origin is the feature's anchor on the ground, which for a sprite is the sprite's hotspot. Blender's -Y, the south side that faces the classic camera, is exported to glTF as +Z, and the game turns it to face south on the map.
 
 ### Pieces
 

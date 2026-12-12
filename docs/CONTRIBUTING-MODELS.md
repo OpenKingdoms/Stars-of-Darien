@@ -49,6 +49,12 @@ If you'd rather work in feet and inches, set Scene Properties, Units, Unit Syste
 
 A monarch stands 4 cells tall, which is 157.5 inches in Imperial. Studio Mode stands one beside your model when the game is installed, and checks your model's height against the original's.
 
+OpenKingdoms, the engine under the game that also plays at openkingdoms.net, reads the same file at one unit to a pixel, so there a model is 16 times bigger in its file. One file serves both. Keep it at this scale, one unit a cell, and give any object a custom property named `tak_scale` with the value 16, exported with Custom Properties ticked under Include. Stars of Darien ignores it, and OpenKingdoms multiplies by it. OpenKingdoms' [custom models guide](https://github.com/OpenKingdoms/OpenKingdoms/blob/main/docs/CUSTOM_MODELS.md) says where such a model goes there.
+
+To work out the scale your model needs, divide a length of the original by the same length of your model, measured in Blender's Dimensions (press N). The width is the length to match, since every view draws it the same. The Asset Atlas at openkingdoms.net/atlas.html reads your own game files and shows each original's size in pixels and cells. Open the original there and drop your `.glb` on the page, and it stands beside the original at the same scale and works the scale out for both games. Nothing is uploaded.
+
+A lodestone, and any other unit card, is a painted card in the original, leaning back to face the classic camera. Its model's height is the card's, not the stone's, so the Aramon lodestone's model is under 2 cells tall while the stone it shows stands about 4. Match a card's width and judge its height in Studio Mode's classic view.
+
 ### Origin, ground and facing
 
 The origin is where the game stands the model. Put it in the middle of the model's base, on the ground, at 0, 0, 0. The ground is Blender's floor, where Z is 0.
